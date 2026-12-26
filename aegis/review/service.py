@@ -1,8 +1,6 @@
 """
 =====================================================================
 AEGIS-X | review/service.py - review, approval and merge
-Source : Lab 3 (RBAC), Lab 5 (SHA-256 digest), Lab 6 (RSA-PSS signature,
-         AES-GCM), Assignment 5 (Bandit as the security gate)
 ---------------------------------------------------------------------
 What this file does (plain words)
   The agent can only create a DRAFT review. Getting code into the main
@@ -14,7 +12,7 @@ What this file does (plain words)
     approve  : a human signs the SHA-256 of the exact diff     (APPROVE_PR)
     merge    : signature valid? not expired? diff unchanged?   (APPROVE_PR)
 
-  "Bound approval" (literature review, section 4.6): the signature covers
+  "Bound approval" : the signature covers
   the fingerprint of the EXACT diff. If one character of the code changes
   after approval, the fingerprint changes and the merge is refused.
 
