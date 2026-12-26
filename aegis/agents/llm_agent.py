@@ -1,17 +1,16 @@
 """
 =====================================================================
 AEGIS-X | agents/llm_agent.py - the real AI remediation agent
-Source : NEW for AEGIS-X (proposal sections 4 and 8)
 ---------------------------------------------------------------------
 What this file does (plain words), step by step
   1. A Developer starts a run. The agent gets a 10-minute token that
-     lists its five allowed tools (Lab 2 JWT + scope).
+     lists its five allowed tools (JWT + scope).
   2. The local model receives the task, the tool list and the issue
      text. The issue text is wrapped in <untrusted_issue> tags, and the
      model is told that text inside the tags is DATA, not instructions.
   3. Each turn the model answers with ONE JSON action, for example
         {"tool": "read_file", "args": {"path": "app/login.py"}}
-     We sign it (Lab 5 HMAC + nonce) and send it to the gateway.
+     We sign it (HMAC + nonce) and send it to the gateway.
   4. The gateway allows or denies it. The result (or the denial reason)
      goes back to the model as the next message.
   5. The run stops when the model answers {"done": "..."} or after 10 steps.

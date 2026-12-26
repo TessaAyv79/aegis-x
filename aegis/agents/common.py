@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | agents/common.py - pieces shared by all agents
-Source : NEW for AEGIS-X (proposal sections 4 and 8)
 ---------------------------------------------------------------------
 What this file does (plain words)
   AEGIS-X has three agents. ALL of them reach the repository ONLY

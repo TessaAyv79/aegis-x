@@ -1,8 +1,6 @@
 """
 =====================================================================
 AEGIS-X | agents/scripted.py - scripted remediation agent (fallback)
-Source : NEW for AEGIS-X; the fix itself is the Lab 4 / Assignment 5
-         rule "use parameterized queries, never string concatenation"
 ---------------------------------------------------------------------
 What this file does (plain words)
   Makes the same tool calls a good AI agent would make, in a FIXED order:

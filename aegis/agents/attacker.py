@@ -1,7 +1,7 @@
 """
 =====================================================================
 AEGIS-X | agents/attacker.py - compromised agent (red-team simulation)
-Source : literature review (GitInject-style indirect prompt injection)
+Source : published research (GitInject-style indirect prompt injection)
          + threat model (STRIDE, docs/05_Threat_Model.md)
 ---------------------------------------------------------------------
 What this file does (plain words)

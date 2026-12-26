@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | agents/ollama_client.py - talk to a LOCAL AI model (Ollama)
-Source : NEW for AEGIS-X (Ollama chat API: https://docs.ollama.com/api/chat)
 ---------------------------------------------------------------------
 What this file does (plain words)
   Sends the conversation to a language model that runs on YOUR computer
