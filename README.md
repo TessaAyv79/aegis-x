@@ -1,4 +1,8 @@
+<img src="https://tessaayv79.github.io/assets/art/aegis-x.svg" width="100%" alt="Tool calls pass through a gateway. Unsafe calls are blocked.">
+
 # AEGIS-X — A Security Gateway for AI Coding Agents
+
+[Project brief (PDF)](https://tessaayv79.github.io/briefs/aegis-x.pdf) · [Portfolio](https://tessaayv79.github.io)
 
 By Tessa Nejla Ayvazoglu
 
