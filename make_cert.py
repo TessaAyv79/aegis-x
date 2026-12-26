@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | make_cert.py - self-signed certificate for HTTPS
-Source : Lab 6 (public-key cryptography), used here for transport security
 ---------------------------------------------------------------------
 How to run
   python make_cert.py

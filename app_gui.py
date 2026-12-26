@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | app_gui.py - the web console (Streamlit)
-Source : Lab 2 (login flow), Lab 3 (RBAC per page), Lab 4 (safe output)
 ---------------------------------------------------------------------
 How to run
   streamlit run app_gui.py        then open http://localhost:8501
@@ -21,13 +20,13 @@ How Streamlit works (useful to know)
   click something. Values that must survive a click are stored in
   st.session_state (a dictionary that belongs to your browser tab).
 
-Security notes for the report
-  - Login = password (Argon2id) + OTP + 15-minute signed token (Lab 2).
+Security notes
+  - Login = password (Argon2id) + OTP + 15-minute signed token.
   - Every page AND every button checks the token and the role again on
-    the server (Lab 3). Hiding a page is only convenience, not the control.
+    the server. Hiding a page is only convenience, not the control.
   - Untrusted text (issue text, agent output, diffs) is shown with
     st.code / st.text / tables, which display it as plain text, never as
-    HTML. So injected <script> cannot run (Lab 4 output encoding).
+    HTML. So injected <script> cannot run (output encoding).
 ---------------------------------------------------------------------
 Change log
   v1.0  2026-12-08  First version (5 pages, login with OTP).
@@ -118,7 +117,7 @@ def show_run(run):
 
 
 # ===========================================================================
-# Login page: password -> OTP -> token  (Lab 2)
+# Login page: password -> OTP -> token
 # ===========================================================================
 def login_page():
     st.title("🛡️ AEGIS-X — Secure AI Agent Gateway")
@@ -142,7 +141,7 @@ def login_page():
         # ---- Step 2: one-time code ----
         user = st.session_state["pending_user"]
         st.info(f"A 6-digit code for **{user}** was written to `{config.OTP_FILE}` "
-                f"(simulated delivery, as in Lab 2). It is valid for {config.OTP_SECONDS} seconds.")
+                f"(simulated delivery). It is valid for {config.OTP_SECONDS} seconds.")
         with st.form("otp"):
             code = st.text_input("One-time code", max_chars=6)
             col1, col2 = st.columns(2)
@@ -329,7 +328,7 @@ def reviews_page():
 def audit_page():
     user = require("VIEW_AUDIT")
     st.title("Audit log")
-    st.write("Each entry is chained to the previous one with HMAC-SHA256 (Lab 3). "
+    st.write("Each entry is chained to the previous one with HMAC-SHA256. "
              "Editing or deleting a middle entry breaks the chain.")
 
     if has_permission(user["role"], "VERIFY_AUDIT") and st.button("Verify chain"):

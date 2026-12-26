@@ -9,7 +9,7 @@ How to run
 What it does
   1. creates one user per role: admin1 (Admin), dev1 (Developer),
      dev2 (Developer, the second reviewer), analyst1 (Analyst)
-  2. records the tool registry baseline (SHA-256 of each tool, Lab 5)
+  2. records the tool registry baseline (SHA-256 of each tool)
   3. creates a fresh working copy of the vulnerable demo app
 
 Run it again after you change aegis/gateway/tools.py, otherwise the

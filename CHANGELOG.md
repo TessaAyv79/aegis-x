@@ -1,6 +1,6 @@
 # AEGIS-X — Change log
 
-Author: Nejla Ayvazoglu · MCSC 6002
+Author: Nejla Ayvazoglu
 
 Every Python file also has its own **Change log** block in its header. This file is the project-wide summary.
 Format: newest first. "No logic change" means the tests prove the behaviour is the same (43/43 pass before and after).
@@ -25,7 +25,7 @@ Format: newest first. "No logic change" means the tests prove the behaviour is t
 **Why:** the code should be readable by someone with about one year of programming experience, and every security decision should explain *why* it is there.
 
 **What changed**
-- Every `.py` file starts with the same header: title, lab source, a plain-words description and a change log.
+- Every `.py` file starts with the same header: title, a plain-words description and a change log.
 - Every function has a docstring. The important ones have a **"Why this step matters"** paragraph.
 - Short Python tricks were written out as normal code:
   - `lambda` → named function (`llm_agent.run`, `review/service.py`)
@@ -65,7 +65,7 @@ Format: newest first. "No logic change" means the tests prove the behaviour is t
 
 ## v1.0 — 2026-12-07 — First version
 
-- Lab code ported into `aegis/security/`: Lab 2 (auth), Lab 3 (RBAC, audit), Lab 4 (validators), Lab 5 (integrity, replay), Lab 6 (crypto).
+- Security modules in `aegis/security/`: auth, RBAC, audit, validators, integrity, replay protection and crypto.
 - Policy Gateway (`gateway/policy.py`): 7 checks, deny by default, fail closed.
 - Tool registry with pinned SHA-256 (`gateway/registry.py`), 5 tools with strict schemas (`gateway/tools.py`).
 - Vulnerable demo app (`demo_repo/`) and test suite.
@@ -74,4 +74,4 @@ Format: newest first. "No logic change" means the tests prove the behaviour is t
 
 ## Note on how this code was written
 
-The code was drafted with an AI assistant (Claude). I directed the design, adapted it from my own lab work, reviewed it, and ran and checked every test. The AI-use statement in the final report gives the details.
+The code was drafted with an AI assistant (Claude). I directed the design, adapted it from my own earlier work, reviewed it, and ran and checked every test.

@@ -1,7 +1,6 @@
 # AEGIS-X — A Security Gateway for AI Coding Agents
 
-**MCSC 6002 – Cybersecurity Architecture, Design, and Secure Software Development**
-Nejla Ayvazoglu · Humber Polytechnic
+By Tessa Nejla Ayvazoglu
 
 ---
 
@@ -14,7 +13,6 @@ can be **tricked** by text it reads (prompt injection) into doing something
 harmful. AEGIS-X puts a **Policy Gateway** between the agent and everything it
 can touch. Every tool call is checked, every decision is logged, and no change
 reaches the main code without **independent tests and a signed human approval**.
-Each security control is adapted from the course labs (Labs 1–6, Assignment 5).
 
 ## Quick start (Windows PowerShell)
 
@@ -46,7 +44,7 @@ Without Ollama, the **scripted agent** makes the same tool calls.
 | `app_gui.py` | The graphical console (Streamlit): login, run agent, reviews, audit log, administration |
 | `setup_demo.py` | One-time setup: users, tool registry baseline, fresh working copy |
 | `make_cert.py` | Self-signed TLS certificate for HTTPS (optional) |
-| `aegis/security/` | Security building blocks ported from the labs (auth, RBAC, audit, validation, hashing, crypto) |
+| `aegis/security/` | Security building blocks (auth, RBAC, audit, validation, hashing, crypto) |
 | `aegis/gateway/` | The Policy Gateway: tool registry, tool schemas, deny-by-default policy |
 | `aegis/agents/` | The AI agents: LLM agent (Ollama), scripted agent, compromised-agent simulation |
 | `aegis/runner/` | Independent validation: functional tests + security PoC test + Bandit |
@@ -62,18 +60,18 @@ Without Ollama, the **scripted agent** makes the same tool calls.
 
 1. [01 – Overview and key terms](docs/01_Overview.md)
 2. [02 – Architecture](docs/02_Architecture.md)
-3. [03 – Where each lab is used](docs/03_Lab_Mapping.md)
+3. [03 – Control mapping](docs/03_Control_Mapping.md)
 4. [04 – The AI agents](docs/04_AI_Agents.md)
 5. [05 – Threat model (STRIDE)](docs/05_Threat_Model.md)
 6. [06 – Testing and results](docs/06_Testing.md)
 
 ## Security features at a glance
 
-| Required feature (project brief) | How AEGIS-X does it | Lab |
-| --- | --- | --- |
-| Authentication & access control | Argon2id passwords, lockout, OTP, short-lived JWT; RBAC Analyst < Developer < Admin; agent token limited to 5 tools | 2, 3 |
-| Input validation | Strict schemas for every tool call; path canonicalization; protected files; egress allow-list; output escaping | 4 |
-| Encryption | AES-256-GCM for reviewer notes; RSA-3072 keys stored encrypted; optional HTTPS | 1, 6 |
-| Hashing & integrity | SHA-256 tool registry; SHA-256 diff digest bound to the approval | 5 |
-| Secure API / communication | Every agent request signed with HMAC + nonce + timestamp (replay protection) | 5 |
-| Logging & monitoring | HMAC hash-chained audit log with chain verification; dashboard; kill switch | 2, 3 |
+| Feature | How AEGIS-X does it |
+| --- | --- |
+| Authentication & access control | Argon2id passwords, lockout, OTP, short-lived JWT; RBAC Analyst < Developer < Admin; agent token limited to 5 tools |
+| Input validation | Strict schemas for every tool call; path canonicalization; protected files; egress allow-list; output escaping |
+| Encryption | AES-256-GCM for reviewer notes; RSA-3072 keys stored encrypted; optional HTTPS |
+| Hashing & integrity | SHA-256 tool registry; SHA-256 diff digest bound to the approval |
+| Secure API / communication | Every agent request signed with HMAC + nonce + timestamp (replay protection) |
+| Logging & monitoring | HMAC hash-chained audit log with chain verification; dashboard; kill switch |
