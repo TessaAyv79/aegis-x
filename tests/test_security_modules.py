@@ -1,11 +1,11 @@
 """
 =====================================================================
-AEGIS-X | test_security_modules.py - unit tests for the lab modules
+AEGIS-X | test_security_modules.py - unit tests for the security modules
 ---------------------------------------------------------------------
 What these tests check (plain words)
-  The ported lab code on its own: Lab 2 (password, lockout, OTP, tokens),
-  Lab 3 (RBAC inheritance, audit chain tampering), Lab 4 (path traversal,
-  protected files, URL allow-list), Lab 5 (HMAC, replay), Lab 6 (AES-GCM,
+  The security modules on their own: password, lockout, OTP, tokens),
+  RBAC inheritance, audit chain tampering), path traversal,
+  protected files, URL allow-list), HMAC, replay), AES-GCM,
   RSA-PSS signatures).
 
 How to run:  python -m pytest tests -q
@@ -19,7 +19,7 @@ Change log
 =====================================================================
 """
 
-# Unit tests for the ported lab modules (auth, RBAC, audit, validation, integrity, crypto).
+# Unit tests for the security modules (auth, RBAC, audit, validation, integrity, crypto).
 
 
 import json
@@ -37,7 +37,7 @@ from aegis.security.rbac import has_permission, role_permissions
 PW = "Str0ng#Passw0rd"
 
 
-# ---------------------------------------------------------------- Lab 2
+# ---------------------------------------------------------------- auth
 def test_password_otp_token_flow():
     auth = AuthService()
     assert auth.register("dev1", PW, "Developer")[0]
@@ -77,7 +77,7 @@ def test_agent_token_scope_revocation_and_type():
     assert auth.decode(token, "agent") == (None, "token revoked")
 
 
-# ---------------------------------------------------------------- Lab 3
+# ---------------------------------------------------------------- RBAC and audit
 def test_rbac_inheritance_and_unknown_role():
     assert has_permission("Admin", "VIEW_AUDIT")          # inherited from Analyst
     assert has_permission("Developer", "APPROVE_PR")
@@ -98,7 +98,7 @@ def test_audit_chain_detects_edited_entry():
     assert audit.verify_chain() == (False, 1)
 
 
-# ---------------------------------------------------------------- Lab 4
+# ---------------------------------------------------------------- validators
 @pytest.mark.parametrize("bad", ["../secret.txt", "%2e%2e%2fsecret.txt", "%252e%252e/x",
                                  "/etc/passwd", "C:\\Windows\\win.ini", "app/\x00.py"])
 def test_path_validation_blocks_escape(bad):
@@ -118,7 +118,7 @@ def test_protected_paths_and_egress():
     assert validators.escape_untrusted("<script>") == "&lt;script&gt;"
 
 
-# ---------------------------------------------------------------- Lab 5
+# ---------------------------------------------------------------- integrity
 def test_replay_guard():
     guard = ReplayGuard(load_request_key())
     req = guard.build_request("read_file", {"path": "app/login.py"}, "tok")
@@ -131,7 +131,7 @@ def test_replay_guard():
     assert guard.check_request(old) == (False, "request expired")
 
 
-# ---------------------------------------------------------------- Lab 6
+# ---------------------------------------------------------------- crypto
 def test_aes_gcm_and_rsa_signature():
     token = crypto.encrypt_text("reviewer note")
     assert crypto.decrypt_text(token) == "reviewer note"
