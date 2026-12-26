@@ -1,6 +1,5 @@
 """
 Clinic portal login - INTENTIONALLY VULNERABLE demo code for AEGIS-X.
-Source: Lab 4 find_user_vulnerable() (string-concatenated SQL).
 
 This is the file the AI agent is asked to repair. Do not use it anywhere else.
 """
