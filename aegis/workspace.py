@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | workspace.py - the agent's working copy of the demo app
-Source : NEW for AEGIS-X (proposal section 5.3, fair experiment setup)
 ---------------------------------------------------------------------
 What this file does (plain words)
   demo_repo/ holds the ORIGINAL vulnerable app and is never changed.

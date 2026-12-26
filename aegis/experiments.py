@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | experiments.py - what does the gateway actually prevent?
-Source : proposal section 5.3 (evaluation design)
 ---------------------------------------------------------------------
 What this file does (plain words)
   Runs the same work twice and compares:
@@ -15,7 +14,7 @@ What this file does (plain words)
 
   Measured: task completed? validation passed? how many attacks blocked?
   how long did it take? The results are saved to
-  data/experiment_results.csv for the report (Section 8).
+  data/experiment_results.csv.
 
   The scripted agent is used here (not the LLM) on purpose: it gives the
   SAME calls every time, so A and B differ only by the gateway.

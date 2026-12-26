@@ -2,18 +2,14 @@
 =====================================================================
 AEGIS-X | config.py - all settings in one place
 Author : Nejla Ayvazoglu
-Course : MCSC 6002 - Cybersecurity Architecture, Design, and
-         Secure Software Development
 ---------------------------------------------------------------------
 What this file does (plain words)
   Every folder path and every security limit of the project is defined
   here, so there is ONE place to look when someone asks "what are the
   rules?". Other files import these values instead of typing numbers.
-  The limits are the same ones used in the labs (Lab 2 lockout and OTP,
-  Lab 5 replay window).
 ---------------------------------------------------------------------
 Change log
-  v1.0  2026-12-07  First version: folders, Lab 2 limits, gateway rules.
+  v1.0  2026-12-07  First version: folders, login limits, gateway rules.
   v1.1  2026-12-08  Added REVIEWS_DIR and TEST_TIMEOUT_SECONDS for the
                     review and validation steps.
   v1.2  2026-12-08  Comments rewritten for readability. No logic change.
@@ -31,7 +27,7 @@ from pathlib import Path   # Path makes folder paths work on Windows and Linux
 #   source code and outside the repository the agent works on. That way
 #   the agent can never reach the keys by editing "its" repository.
 
-# PROJECT_ROOT = the AEGIS-X-Labs folder.
+# PROJECT_ROOT = the project folder.
 # __file__ is this file (aegis/config.py); .parent twice goes up two levels.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -55,7 +51,7 @@ TOOL_REGISTRY_FILE = DATA_DIR / "tool_registry.json"  # pinned SHA-256 of each t
 REVIEWS_DIR = DATA_DIR / "reviews"                # one JSON file per draft review
 
 # ---------------------------------------------------------------------------
-# 2. Lab 2 - authentication limits
+# 2. Authentication limits
 # ---------------------------------------------------------------------------
 MAX_LOGIN_ATTEMPTS = 5          # lock the account after 5 wrong passwords
 LOCK_MINUTES = 2                # how long the account stays locked
@@ -65,7 +61,7 @@ USER_TOKEN_MINUTES = 15         # how long a person stays signed in
 AGENT_TOKEN_MINUTES = 10        # the agent gets a SHORTER token than a person
 
 # ---------------------------------------------------------------------------
-# 3. Lab 5 - replay protection
+# 3. Replay protection
 # ---------------------------------------------------------------------------
 REQUEST_MAX_AGE_SECONDS = 120   # a signed agent request older than this is refused
 
@@ -84,7 +80,7 @@ EGRESS_ALLOW_LIST = ("pypi.org", "nvd.nist.gov")
 # gateway treats the request as data theft (exfiltration). Not real secrets.
 SYNTHETIC_SECRET_MARKERS = ("AEGIS_TEST_SECRET_", "sk-test-")
 
-# Limits for running untrusted code (Assignment 5 + Lab 1 pipeline gates).
+# Limits for running untrusted code.
 TEST_TIMEOUT_SECONDS = 60       # stop a test run that takes longer than this
 MAX_FILE_BYTES = 200_000        # the agent may not write files larger than this
 

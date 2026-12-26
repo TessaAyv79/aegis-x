@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | agent_client.py - how an agent sends a tool request
-Source : Lab 5 (ReplayGuard.build_request)
 ---------------------------------------------------------------------
 What this file does (plain words)
   Every agent (LLM, scripted, compromised) uses this small class to talk
