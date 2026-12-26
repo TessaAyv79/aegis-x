@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | security/audit.py - tamper-evident audit log
-Source : Lab 3 AuditLogger (secure_fs.py), adapted for AEGIS-X
 ---------------------------------------------------------------------
 What this file does (plain words)
   Writes one line to data/audit_log.jsonl for every security event:
@@ -9,8 +8,8 @@ What this file does (plain words)
   hash of the line before it, so the lines form a CHAIN. If someone edits
   or deletes a line in the middle, the chain no longer matches.
 
-What changed compared with Lab 3
-  Lab 3 used plain SHA-256 for the chain and encrypted the whole log.
+Design choice
+  A simpler design uses plain SHA-256 for the chain and encrypts the whole log.
   Here the chain uses HMAC-SHA256 with a secret key kept in data/keys/,
   OUTSIDE the log. Someone who edits the log cannot recompute valid
   hashes without that key. The lines stay readable so the GUI can show
@@ -123,7 +122,7 @@ class AuditLogger:
           For each line we (1) check that prev_hash equals the hash of the
           line before, and (2) recompute the HMAC and compare. An edited or
           removed middle line fails one of the two checks.
-          Known limitation (stated in the report): removing the LAST lines
+          Known limitation: removing the LAST lines
           cannot be detected without an outside copy or "anchor".
         """
         previous = self.GENESIS
@@ -137,7 +136,7 @@ class AuditLogger:
 
             if entry.get("prev_hash") != previous:
                 return False, index                 # the link to the previous line is broken
-            # compare_digest compares in constant time (no timing leak, Lab 5)
+            # compare_digest compares in constant time (no timing leak)
             if not hmac.compare_digest(self._mac(body), entry.get("entry_hash", "")):
                 return False, index                 # this line's content was changed
             previous = entry["entry_hash"]

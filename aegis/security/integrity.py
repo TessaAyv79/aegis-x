@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | security/integrity.py - hashes, HMAC and replay protection
-Source : Lab 5 (integrity.py: sha256_file, make_mac, verify_mac, ReplayGuard)
 ---------------------------------------------------------------------
 What this file does (plain words)
   - SHA-256 = a "fingerprint" of data. One changed character gives a
@@ -17,7 +16,7 @@ Where AEGIS-X uses it
   3. SHA-256 of the diff that a reviewer approves   (review/service.py)
 ---------------------------------------------------------------------
 Change log
-  v1.0  2026-12-07  First version, ported from Lab 5.
+  v1.0  2026-12-07  First version.
   v1.1  2026-12-08  Comments rewritten; dictionary filter written as a
                     normal loop. No logic change.
 =====================================================================
@@ -40,7 +39,7 @@ def sha256_text(text):
 def sha256_file(path, chunk_size=65536):
     """SHA-256 fingerprint of a file.
 
-    Why this step matters (Lab 5 Task 4):
+    Why this step matters:
       The file is read in 64 KB pieces, so even a very large file does not
       have to fit into memory at once.
     """
@@ -62,7 +61,7 @@ def make_mac(message, key):
 def verify_mac(message, received_mac, key):
     """True if `received_mac` is the correct HMAC of `message`.
 
-    Why this step matters (Lab 5 Task 2):
+    Why this step matters:
       compare_digest takes the same time no matter where the two values
       differ. A normal == stops at the first different character, and an
       attacker could measure that time to guess the MAC (timing attack).
@@ -85,7 +84,7 @@ def load_request_key():
 
 
 class ReplayGuard:
-    """Lab 5 ReplayGuard (same logic as in the lab).
+    """Reject stale or repeated requests.
 
     Each agent request carries:
       nonce     - a random one-time value

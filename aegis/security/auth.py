@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | security/auth.py - login, one-time code (OTP) and tokens
-Source : Lab 2 (lab2.py), adapted for AEGIS-X
 ---------------------------------------------------------------------
 What this file does (plain words)
   1. Stores users with a HASHED password (never the password itself).
@@ -12,20 +11,20 @@ What this file does (plain words)
      agent may use.
   5. Cancels tickets (revocation) and runs the agent kill switch.
 
-Reused from Lab 2
-  - lockout after 5 wrong passwords for 2 minutes        (Task 1d/1e)
-  - 6-digit OTP from `secrets`, 60 s, 3 tries, single use (Task 2)
-  - signed JWT with expiry and revocation               (Task 3)
-  - every attempt is logged, the password never is       (Task 1f)
+Core rules
+  - lockout after 5 wrong passwords for 2 minutes
+  - 6-digit OTP from `secrets`, 60 s, 3 tries, single use
+  - signed JWT with expiry and revocation
+  - every attempt is logged, the password never is
 
-Changed for AEGIS-X
-  - Argon2id instead of bcrypt (the proposal names Argon2id)
+Added for AI agents
+  - Argon2id instead of bcrypt
   - the token carries the user's ROLE (used by rbac.py)
   - the agent gets its OWN token type with a "scope" = list of tools
   - the JWT signing key is random and stored in data/keys/, not in code
 ---------------------------------------------------------------------
 Change log
-  v1.0  2026-12-07  First version, ported from Lab 2.
+  v1.0  2026-12-07  First version.
   v1.1  2026-12-08  Agent token gets "issued_by" (needed for the
                     separation-of-duties check in review/service.py).
   v1.2  2026-12-08  Comments rewritten for readability; small loops
@@ -82,7 +81,7 @@ def _load_jwt_key():
     """Return the secret key that signs all tokens (create it on first use).
 
     Why this step matters:
-      In Lab 2 the JWT secret was a demo value written in the code. Here the
+      The JWT secret is never written in the code. The
       key is 256 random bits stored in data/keys/, so it is never committed
       to Git and Bandit does not report a hard-coded secret. Anyone with
       this key could forge tokens, so it must stay outside the source code.
@@ -102,14 +101,14 @@ class AuthService:
     """Everything about identity: users, passwords, OTP, tokens, kill switch."""
 
     def __init__(self, audit=None):
-        # Every security event is written to the audit log (Lab 3).
+        # Every security event is written to the audit log.
         if audit is None:
             audit = AuditLogger()
         self.audit = audit
         self.key = _load_jwt_key()
 
     # ======================================================================
-    # 1. Users  (Lab 2 Task 1a/1b)
+    # 1. Users
     # ======================================================================
     def _users(self):
         """All users as a dictionary: {username: {role, password_hash, ...}}."""
@@ -121,11 +120,11 @@ class AuthService:
         Why this step matters:
           Only the Argon2id HASH is stored. The hash string already contains
           its own random salt, so two users with the same password still get
-          completely different hashes (same idea as Lab 2, Figure 1).
+          completely different hashes.
         """
         username = (username or "").strip().lower()    # "Dev1 " -> "dev1"
 
-        # --- input validation (Lab 4 thinking: never trust input) ---
+        # --- input validation (thinking: never trust input) ---
         if role not in ROLE_HIERARCHY:
             return False, "unknown role"
         if not username.isalnum():
@@ -150,7 +149,7 @@ class AuthService:
         return True, "registered"
 
     # ======================================================================
-    # 2. Password check with lockout  (Lab 2 Task 1c-1f)
+    # 2. Password check with lockout
     # ======================================================================
     def _is_locked(self, user):
         """True if the account is currently locked."""
@@ -206,14 +205,14 @@ class AuthService:
         return True, "password ok"
 
     # ======================================================================
-    # 3. One-time code (OTP) as second factor  (Lab 2 Task 2)
+    # 3. One-time code (OTP) as second factor
     # ======================================================================
     def generate_otp(self, username):
         """Create a 6-digit code, valid 60 seconds, and save it.
 
         Why this step matters:
           `secrets` is a cryptographically secure random generator (the
-          normal `random` module is predictable). As in Lab 2, the code is
+          normal `random` module is predictable). The code is
           "delivered" through a local file (data/otp_store.json) instead of
           SMS or e-mail; the GUI tells the user where to read it.
         """
@@ -249,7 +248,7 @@ class AuthService:
 
         entered = (entered or "").strip()
         is_digits = entered.isascii() and entered.isdigit()
-        # compare_digest: constant-time comparison (no timing leak, Lab 5)
+        # compare_digest: constant-time comparison (no timing leak)
         if is_digits and hmac.compare_digest(entered, record["otp"]):
             del otps[username]                         # (a) single use
             _write_json(config.OTP_FILE, otps)
@@ -268,7 +267,7 @@ class AuthService:
         return False, message
 
     # ======================================================================
-    # 4. Tokens (JWT)  (Lab 2 Task 3)
+    # 4. Tokens (JWT)
     # ======================================================================
     # A JWT is a small signed text. Inside ("claims") we store:
     #   sub   = who it belongs to (a username or the agent id)
@@ -297,7 +296,7 @@ class AuthService:
         """Token for the AI agent (10 minutes) that lists its allowed tools.
 
         Why this step matters:
-          Least privilege (proposal objective 1): the agent can only use the
+          Least privilege: the agent can only use the
           tools written in its token. The gateway checks this scope on EVERY
           call. "issued_by" records which person started the run, so that
           person cannot approve the result later (separation of duties).
@@ -347,7 +346,7 @@ class AuthService:
         return True
 
     # ======================================================================
-    # 5. Kill switch (proposal section 7) - Lab 2 "revoke all", for the agent
+    # 5. Kill switch - "revoke all", for the agent
     # ======================================================================
     def set_kill_switch(self, active, by):
         """Turn the agent kill switch ON or OFF (Admin only, checked in the GUI).

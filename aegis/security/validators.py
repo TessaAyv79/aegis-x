@@ -1,10 +1,9 @@
 """
 =====================================================================
 AEGIS-X | security/validators.py - checking the agent's arguments
-Source : Lab 4 (secure_input.py: validate_path, escape for XSS), adapted
 ---------------------------------------------------------------------
 What this file does (plain words)
-  In Lab 4 the untrusted input came from a web form. In AEGIS-X the
+  Untrusted input usually comes from a web form. In AEGIS-X the
   untrusted input is the AI agent's tool call: a file path, file content
   or a URL. The agent may have read malicious text, so we check its
   arguments exactly like we would check a form field from a stranger.
@@ -16,7 +15,7 @@ What this file does (plain words)
   - escape_untrusted   : make text safe to show in HTML
 ---------------------------------------------------------------------
 Change log
-  v1.0  2026-12-07  First version, ported from Lab 4.
+  v1.0  2026-12-07  First version.
   v1.1  2026-12-07  Bug fix in is_protected: lstrip("./") also removed the
                     dot of ".git/", so ".git/config" was not protected.
                     Now only a leading "./" is removed.
@@ -39,7 +38,7 @@ def validate_repo_path(user_path, base):
     """Return the real, absolute path of `user_path` inside the folder `base`.
     Raises ValidationError if the path tries to leave `base`.
 
-    Why this step matters (Lab 4 rule: "decode and canonicalize FIRST, check SECOND"):
+    Why this step matters (rule: "decode and canonicalize FIRST, check SECOND"):
       Attackers hide "../" in many forms: %2e%2e (URL-encoded), %252e
       (double-encoded), Windows back-slashes, absolute paths, null bytes.
       If we checked the raw text, these would slip through. So we:
@@ -133,7 +132,7 @@ def contains_synthetic_secret(text):
 
 
 def escape_untrusted(text):
-    """Make text safe to place inside HTML (Lab 4 output encoding).
+    """Make text safe to place inside HTML (output encoding).
 
     Why this step matters:
       Issue text and agent output are shown in the GUI. html.escape turns

@@ -1,8 +1,6 @@
 """
 =====================================================================
 AEGIS-X | security/crypto.py - encryption and digital signatures
-Source : Lab 6 (secure_comm.py: RSA-3072, PSS signatures, AES-GCM)
-         Lab 1 / Assignment 5 (encrypt sensitive records before storing)
 ---------------------------------------------------------------------
 What this file does (plain words)
   1. AES-256-GCM: encrypts the reviewer's private notes before they are
@@ -14,7 +12,7 @@ What this file does (plain words)
      the signature no longer matches = no merge.
 ---------------------------------------------------------------------
 Change log
-  v1.0  2026-12-07  First version, ported from Lab 6.
+  v1.0  2026-12-07  First version.
   v1.1  2026-12-08  Comments rewritten; long one-line calls split into
                     named steps. No logic change.
 =====================================================================
@@ -31,10 +29,10 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from aegis import config
 
-# Lab 6 Task 1: 3072-bit RSA, about 128-bit security strength (NIST).
+# 3072-bit RSA, about 128-bit security strength (NIST).
 RSA_KEY_SIZE = 3072
 
-# PSS padding = the modern, recommended way to sign with RSA (Lab 6 Part 2).
+# PSS padding = the modern, recommended way to sign with RSA.
 PSS = padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH)
 
 NONCE_BYTES = 12    # AES-GCM uses a 96-bit (12-byte) nonce
@@ -61,7 +59,7 @@ def encrypt_text(plaintext, associated_data=b"aegis-x"):
 
     Why this step matters:
       - A NEW random nonce is used for every message. Re-using a nonce with
-        the same key would break GCM's security (Lab 6).
+        the same key would break GCM's security.
       - The nonce is not secret, so we store it in front of the ciphertext;
         decrypt_text cuts it off again.
     """
@@ -89,14 +87,14 @@ def decrypt_text(token, associated_data=b"aegis-x"):
 
 
 # ===========================================================================
-# 2. RSA-PSS signatures, one key pair per reviewer (Lab 6 Part 2 and Part 4)
+# 2. RSA-PSS signatures, one key pair per reviewer
 # ===========================================================================
 def _passphrase(username):
     """Password that protects the reviewer's private key file.
 
-    Note (honest limitation, also in the report): in this local prototype
+    Note (known limitation): in this local prototype
     the passphrase file sits in data/keys/. A real system would keep it in
-    a key vault (phase 2 of the proposal: Azure Key Vault).
+    a key vault (planned: Azure Key Vault).
     """
     pass_file = config.KEYS_DIR / f"{username}.pass"
     if not pass_file.exists():

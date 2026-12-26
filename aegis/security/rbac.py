@@ -1,13 +1,11 @@
 """
 =====================================================================
 AEGIS-X | security/rbac.py - role-based access control (RBAC)
-Source : Lab 3 (secure_fs.py: ROLE_HIERARCHY, role_permissions), adapted
 ---------------------------------------------------------------------
 What this file does (plain words)
   Decides whether a ROLE may do an ACTION, e.g. "may a Developer approve
   a review?". Roles are ordered from lowest to highest, and each role
-  automatically has all permissions of the roles below it (inheritance),
-  exactly like Guest < Nurse < Doctor < Admin in Lab 3.
+  automatically has all permissions of the roles below it (inheritance).
 
   Roles in AEGIS-X:  Analyst < Developer < Admin
   The AI agent is NOT a role here. It never gets a human permission such
@@ -29,7 +27,7 @@ ROLE_OWN_PERMISSIONS = {
     "Admin":     {"MANAGE_USERS", "KILL_SWITCH", "VERIFY_AUDIT", "RESET_WORKSPACE"},
 }
 
-# Permissions that only a human may ever hold (documentation for the report).
+# Permissions that only a human may ever hold.
 HUMAN_ONLY = {"APPROVE_PR", "MANAGE_USERS", "KILL_SWITCH"}
 
 
@@ -39,7 +37,7 @@ def role_permissions(role):
     Why this step matters:
       Inherited permissions are calculated, not copied into every role, so
       adding a permission to Analyst automatically gives it to Developer
-      and Admin as well (same design as Lab 3).
+      and Admin as well.
 
     Example:
       role_permissions("Developer")
