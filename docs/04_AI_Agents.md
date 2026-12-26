@@ -37,7 +37,7 @@ non-local address, so prompts and code never leave the PC.
 
 Small local models sometimes produce invalid JSON or an incomplete fix. The agent
 then reports that no draft review was created; use the scripted agent and state
-this in the report.
+this in the documentation.
 
 ## 2. Why the prompt is not the security control
 

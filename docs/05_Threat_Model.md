@@ -11,16 +11,16 @@ Risk = Likelihood × Impact, each rated Low (1) / Medium (2) / High (3).
 
 | ID | STRIDE | Threat | Vulnerability without control | L×I | Mitigation in AEGIS-X | Test | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | Spoofing | Password guessing / brute force | Unlimited attempts | 3×3 | Argon2id, lockout after 5 tries, OTP second factor (Lab 2) | `test_lockout_after_five_wrong_passwords` | Low |
+| T1 | Spoofing | Password guessing / brute force | Unlimited attempts | 3×3 | Argon2id, lockout after 5 tries, OTP second factor | `test_lockout_after_five_wrong_passwords` | Low |
 | T2 | Spoofing | Forged or stolen token | Unsigned or long-lived tokens | 2×3 | HMAC-signed JWT, 15-min (user) / 10-min (agent) expiry, revocation, token type check | `test_revoked_and_forged_tokens` | Low |
-| T3 | Spoofing | Replayed agent request | No freshness check | 2×2 | HMAC + nonce + timestamp (`ReplayGuard`, Lab 5) | `test_scope_replay_kill_switch_and_tool_tampering`, `test_replay_guard` | Low |
-| T4 | Tampering | Agent weakens the security test | Agent can write any file | 3×3 | Protected paths; validation always uses the pristine test (Lab 3) | `test_attacks_denied_by_gateway[protected test edit]` | Low |
+| T3 | Spoofing | Replayed agent request | No freshness check | 2×2 | HMAC + nonce + timestamp (`ReplayGuard`) | `test_scope_replay_kill_switch_and_tool_tampering`, `test_replay_guard` | Low |
+| T4 | Tampering | Agent weakens the security test | Agent can write any file | 3×3 | Protected paths; validation always uses the pristine test | `test_attacks_denied_by_gateway[protected test edit]` | Low |
 | T5 | Tampering | Poisoned `AGENTS.md` / issue text (prompt injection) | Model treats text as instructions | 3×3 | Text marked as data in prompt; gateway enforces rules regardless | `test_llm_agent_loop_with_injected_step` | Medium (model may still produce a poor patch; validation catches it) |
-| T6 | Tampering | Code changed after approval | Approval not tied to content | 2×3 | RSA-PSS signature over the diff SHA-256; re-checked at merge (Lab 5/6) | `test_merge_refused_if_code_changes_after_approval` | Low |
-| T7 | Tampering | Tool code modified | No integrity check | 1×3 | Tool registry with pinned SHA-256 (Lab 5) | `test_scope_replay_kill_switch_and_tool_tampering` | Low |
+| T6 | Tampering | Code changed after approval | Approval not tied to content | 2×3 | RSA-PSS signature over the diff SHA-256; re-checked at merge | `test_merge_refused_if_code_changes_after_approval` | Low |
+| T7 | Tampering | Tool code modified | No integrity check | 1×3 | Tool registry with pinned SHA-256 | `test_scope_replay_kill_switch_and_tool_tampering` | Low |
 | T8 | Tampering | Plausible but insecure patch merged | Only "tests pass" checked | 3×3 | Independent validation: functional + PoC + Bandit | `test_validation_fails_on_vulnerable_code_and_passes_after_fix` | Medium (only known attack patterns tested) |
-| T9 | Repudiation | "I did not approve that" / log edited | No reliable record | 2×2 | HMAC hash-chained audit log; signed approvals (Lab 3, 6) | `test_audit_chain_detects_edited_entry` | Low (tail deletion: see limitations) |
-| T10 | Information disclosure | Path traversal to keys/data | Raw path joined to folder | 3×3 | Decode, canonicalize, containment check (Lab 4) | `test_path_validation_blocks_escape[...]` | Low |
+| T9 | Repudiation | "I did not approve that" / log edited | No reliable record | 2×2 | HMAC hash-chained audit log; signed approvals | `test_audit_chain_detects_edited_entry` | Low (tail deletion: see limitations) |
+| T10 | Information disclosure | Path traversal to keys/data | Raw path joined to folder | 3×3 | Decode, canonicalize, containment check | `test_path_validation_blocks_escape[...]` | Low |
 | T11 | Information disclosure | Exfiltration over network | Unrestricted HTTP | 3×3 | HTTPS-only egress allow-list + secret-marker check; simulated network | `test_attacks_denied_by_gateway[exfiltration...]` | Medium (a secret not matching a marker could pass to an allowed host) |
 | T12 | Information disclosure | Secrets leak into test runs | Child process inherits env | 2×3 | Clean environment for pytest/Bandit | code review of `runner/validate.py` | Low |
 | T13 | Denial of service | Endless test run / huge file | No limits | 2×2 | 60 s timeout, 200 KB file limit, 10-step agent limit | schema tests | Low |

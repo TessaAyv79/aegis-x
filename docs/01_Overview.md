@@ -30,7 +30,7 @@ Do not trust the agent's good behaviour. Instead, control what it can do:
   can approve. The approval is **digitally signed** and tied to the exact code.
 * Everything is written to a **tamper-evident audit log**.
 
-## 3. Objectives (from the proposal)
+## 3. Objectives
 
 | # | Objective | Where it is met |
 | --- | --- | --- |

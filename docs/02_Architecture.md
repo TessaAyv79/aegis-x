@@ -42,7 +42,7 @@ flowchart TD
 | TB3 | Gateway ↔ repository and tools | file and network actions | registered tools with pinned hashes, schemas, canonical paths, protected files, egress allow-list, time/size limits |
 | TB4 | Approval ↔ merge | a change entering the main copy | independent validation, separation of duties, RSA-signed approval bound to the diff digest, re-checked at merge |
 
-(Same numbering as the proposal. Stored data is protected separately: HMAC audit chain with its key kept apart, AES-GCM notes, encrypted private keys.)
+(Stored data is protected separately: HMAC audit chain with its key kept apart, AES-GCM notes, encrypted private keys.)
 
 ## 3. One tool call, step by step
 
@@ -52,14 +52,14 @@ Example: the agent asks to write `tests/security/test_sqli_poc.py`.
    signs it with HMAC (`agent_client.py`).
 2. **Kill switch** — is it ON? If yes → DENY.
 3. **Signature and replay** — is the HMAC valid, the request younger than 120 s,
-   the nonce never seen? (`ReplayGuard`, Lab 5)
+   the nonce never seen? (`ReplayGuard`)
 4. **Agent token** — valid signature, not expired, not revoked, type `agent`,
-   and `write_file` is in its scope? (Lab 2)
-5. **Tool registry** — is `write_file` registered and is its code hash unchanged? (Lab 5)
-6. **Schema** — only `path` and `content`, correct types, size limits? (Lab 4)
+   and `write_file` is in its scope?
+5. **Tool registry** — is `write_file` registered and is its code hash unchanged?
+6. **Schema** — only `path` and `content`, correct types, size limits?
 7. **Tool rules** — the path is canonicalized and stays inside the repository,
    but `tests/security/` is protected → **DENY** with the reason
-   "protected file (read-only for the agent)". (Lab 3/4)
+   "protected file (read-only for the agent)".
 8. The decision, the tool and the reason are written to the audit log.
 
 Any exception in these steps → DENY ("failed closed").
@@ -85,7 +85,7 @@ Any exception in these steps → DENY ("failed closed").
 | File | Content | Protection |
 | --- | --- | --- |
 | `users.json` | usernames, roles, Argon2id hashes, lockout state | no plain passwords |
-| `otp_store.json` | current OTPs (simulated delivery, as in Lab 2) | 60 s expiry, deleted after use |
+| `otp_store.json` | current OTPs (simulated delivery) | 60 s expiry, deleted after use |
 | `revoked_tokens.json` | revoked token ids | — |
 | `audit_log.jsonl` | all security events | HMAC chain, key in `keys/` |
 | `reviews/*.json` | diff, digest, validation, signed approval | signature + digest re-checked at merge; note AES-GCM encrypted |
@@ -103,13 +103,13 @@ Any exception in these steps → DENY ("failed closed").
 * **Simulated network.** `http_request` never sends real traffic, so exfiltration
   can be tested safely.
 
-## 7. Limitations (honest list for the report)
+## 7. Limitations
 
 * Tests run in a separate process with a timeout and a clean environment, **not in a
   container**. Docker isolation is future work.
 * Secrets and keys are files on the same machine; production would use a key vault.
 * Deleting the **last** audit entries is not detected without an external anchor.
-* The OTP is delivered through a local file (as in Lab 2), not SMS or an authenticator app.
+* The OTP is delivered through a local file, not SMS or an authenticator app.
 * One vulnerability class (SQL injection) is demonstrated; others are future work.
 * Results with the LLM agent depend on the model; the scripted agent makes the
   experiment repeatable and is labelled as such.

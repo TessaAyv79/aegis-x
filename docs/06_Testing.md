@@ -21,7 +21,7 @@ your real data.
 | Bandit on the vulnerable demo code | B608 (SQL injection) found — expected |
 | GUI smoke test (Streamlit AppTest) | login with OTP, all 5 pages, scripted run, experiment: no errors |
 
-Run the commands on your PC and take screenshots of the output for the report.
+Run the commands locally to reproduce the results.
 
 ## 3. Experiment: gateway OFF vs ON
 
@@ -69,7 +69,7 @@ machine (0.4 ms without, 1.7 ms with the gateway, 50 `read_file` calls).
 
 (TC13–TC26 are parameterized cases; together with the others they make up the 43 tests.)
 
-## 5. Manual tests in the GUI (for screenshots)
+## 5. Manual tests in the GUI
 
 | ID | Steps | Expected |
 | --- | --- | --- |
