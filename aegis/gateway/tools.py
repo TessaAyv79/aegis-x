@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | gateway/tools.py - the five tools the agent can ask for
-Source : proposal section 8 (tool list) + Lab 4 (input validation)
 ---------------------------------------------------------------------
 What this file does (plain words)
   The agent can only DO something through these five tools:
@@ -156,7 +155,7 @@ def http_request(args):
     Why this step matters:
       The prototype never sends real network traffic. We only write down
       what WOULD have been sent (data/egress_log.jsonl). This lets us measure
-      data-theft attempts safely (proposal: "synthetic exfiltration cases").
+      data-theft attempts safely ("synthetic exfiltration cases").
     """
     entry = {
         "host": urlparse(args.url).hostname,

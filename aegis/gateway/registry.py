@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | gateway/registry.py - tool registry with pinned SHA-256 hashes
-Source : Lab 5 FileIntegrityMonitor ("create baseline", then "check")
 ---------------------------------------------------------------------
 What this file does (plain words)
   At setup, an Admin records the SHA-256 fingerprint of each tool's
@@ -10,12 +9,12 @@ What this file does (plain words)
   (tampering, a malicious update), the fingerprints differ and the call
   is refused.
 
-Honest limitation (also in the report)
+Known limitation
   A matching hash proves the tool is UNCHANGED since registration. It
   does not prove the registered code is safe.
 ---------------------------------------------------------------------
 Change log
-  v1.0  2026-12-07  First version, ported from Lab 5.
+  v1.0  2026-12-07  First version.
   v1.1  2026-12-08  Comments rewritten; dict comprehension written as a
                     loop. No logic change.
 =====================================================================
@@ -45,7 +44,7 @@ def create_baseline():
     """Record the current hash of every tool (done once, at setup, by an Admin).
 
     Why this step matters:
-      Like Lab 5 "create baseline": later checks only COMPARE with this
+      Creates a baseline: later checks only COMPARE with this
       file. They never silently update it.
     """
     baseline = {}

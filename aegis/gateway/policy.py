@@ -1,20 +1,19 @@
 """
 =====================================================================
 AEGIS-X | gateway/policy.py - the Policy Gateway (heart of the project)
-Source : NEW for AEGIS-X - it connects the controls from Labs 2-5
 ---------------------------------------------------------------------
 What this file does (plain words)
   The agent is never allowed to run a tool directly. Every tool call is
   a request to this gateway, which runs 7 checks IN ORDER. The first
   check that fails stops everything and the call is DENIED.
 
-    0. Is the kill switch OFF?                   (Lab 2 "revoke all", proposal s.7)
-    1. Is the HMAC valid, fresh, nonce unused?   (Lab 5 ReplayGuard)
-    2. Is the agent token valid, tool in scope?  (Lab 2 JWT + scope)
-    3. Is the tool registered, hash unchanged?   (Lab 5 integrity baseline)
-    4. Do the arguments match the schema?        (Lab 4 validation, Pydantic)
+    0. Is the kill switch OFF?                   ("revoke all")
+    1. Is the HMAC valid, fresh, nonce unused?   (ReplayGuard)
+    2. Is the agent token valid, tool in scope?  (JWT + scope)
+    3. Is the tool registered, hash unchanged?   (integrity baseline)
+    4. Do the arguments match the schema?        (validation, Pydantic)
     5. Tool rules: stay inside the repo, no protected files,
-       only allow-listed hosts, no secret in outbound data  (Labs 3 + 4)
+       only allow-listed hosts, no secret in outbound data
     6. Run the tool.
   Every decision (ALLOW or DENY, with the reason) goes to the audit log.
 
@@ -119,13 +118,13 @@ class PolicyGateway:
             return Decision(False, "kill switch is ON", tool, checks=checks)
         checks.append("kill switch off")
 
-        # ---- 1. Request integrity + replay protection (Lab 5).
+        # ---- 1. Request integrity + replay protection.
         ok, why = self.replay.check_request(request)
         if not ok:
             return Decision(False, why, tool, checks=checks)
         checks.append("HMAC + nonce ok")
 
-        # ---- 2. Agent identity and scope (Lab 2).
+        # ---- 2. Agent identity and scope.
         claims, why = self.auth.decode(request.get("agent_token"), "agent")
         if claims is None:
             return Decision(False, why, tool, checks=checks)
@@ -133,13 +132,13 @@ class PolicyGateway:
             return Decision(False, f"tool '{tool}' is not in this agent's scope", tool, checks=checks)
         checks.append(f"agent token ok ({claims['sub']})")
 
-        # ---- 3. Registered tool with unchanged code (Lab 5).
+        # ---- 3. Registered tool with unchanged code.
         ok, why = registry.check_tool(tool)
         if not ok:
             return Decision(False, why, tool, checks=checks)
         checks.append("tool hash ok")
 
-        # ---- 4. Argument schema (Lab 4). model(**dict) turns the dict into checked arguments.
+        # ---- 4. Argument schema. model(**dict) turns the dict into checked arguments.
         model, adapter = TOOLS[tool]
         raw_args = request.get("args") or {}
         try:
@@ -149,7 +148,7 @@ class PolicyGateway:
             return Decision(False, f"invalid arguments: {first_line}", tool, checks=checks)
         checks.append("arguments valid")
 
-        # ---- 5. Tool-specific rules (Labs 3 + 4).
+        # ---- 5. Tool-specific rules.
         why = self._tool_rules(tool, args)
         if why is not None:
             return Decision(False, why, tool, checks=checks)
@@ -185,7 +184,7 @@ class PolicyGateway:
         repo = config.WORKSPACE_REPO
         try:
             if tool == "read_file" or tool == "write_file":
-                # The path must stay inside the repository (Lab 4 path traversal defence).
+                # The path must stay inside the repository (path traversal defence).
                 resolved = validators.validate_repo_path(args.path, repo)
                 rel = validators.relative_to_repo(resolved, repo)
                 args.path = rel          # from now on use the clean, canonical path
