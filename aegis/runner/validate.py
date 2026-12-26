@@ -1,7 +1,6 @@
 """
 =====================================================================
 AEGIS-X | runner/validate.py - independent validation of a change
-Source : Assignment 5 (Bandit remediation) + Lab 1 (DevSecOps quality gates)
 ---------------------------------------------------------------------
 What this file does (plain words)
   The agent can run tests itself, but we do NOT trust the agent saying
